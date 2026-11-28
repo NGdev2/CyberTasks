@@ -46,6 +46,10 @@ export function mountWeek(app) {
     h('div', { class: 'ct-sub ct-plan-only' }, planCount, planSeg), h('div', { class: 'ct-rule ct-plan-only' }), planList, planForm,
     h('section', { class: 'ct-obj' }, objLabel, objList), days, micro);
 
+  let moreFns = [];   // per day column: recount the rows below the fold
+  ctx.on('resize', () => { for (const f of moreFns) f(); });
+  ctx.on('visibility', ({ visible }) => { if (visible) for (const f of moreFns) f(); });   // rows can't be measured while hidden
+
   // Each mode keeps its own size: switching resizes the widget (unless it is full screen).
   function setMode(next) {
     if (!ctx.frame.isExpanded()) {
@@ -114,6 +118,7 @@ export function mountWeek(app) {
 
     // day columns
     days.replaceChildren();
+    moreFns = [];
     let open = 0;
     for (const [i, d] of ov.days.entries()) {
       const tasks = d.tasks.filter((e) => !e.skipped);
@@ -124,11 +129,26 @@ export function mountWeek(app) {
       const add = h('button', { class: 'ct-col-add', title: 'Add a job on this day' }, '+ ADD');
       add.onclick = () => inlineAdd(add, 'Job', (title) =>
         store.mutate((db) => addItem(db, { order: Date.now(), title, scope: 'day', repeat: { type: 'once', date: d.date } })));
+      // A busy day scrolls; "+N MORE" and a fade say there's more below (rows keep their height).
+      const more = h('button', { class: 'ct-col-more', hidden: true, title: 'Scroll down' });
+      more.onclick = () => list.scrollBy({ top: list.clientHeight - 20 });
       const col = h('div', { class: 'ct-col' + (d.date === today ? ' today' : d.date < today ? ' past' : ''), 'data-date': d.date },
         h('div', { class: 'ct-col-head' }, h('span', {}, WEEKDAYS[i]), h('b', {}, dayNum(d.date)), h('i', {}, tasks.length ? `${done}/${tasks.length}` : '')),
-        list, add);
+        list, more, add);
       days.append(col);
+      const update = () => {
+        const end = list.scrollTop + list.clientHeight;
+        let n = 0;
+        for (const r of list.children) if (r.offsetTop - list.offsetTop + r.offsetHeight / 2 > end) n++;
+        const t = n ? `+${n} MORE` : '';
+        if (more.textContent !== t) more.textContent = t;
+        more.hidden = !n;
+        list.classList.toggle('ct-fade', n > 0);
+      };
+      list.addEventListener('scroll', update, { passive: true });
+      moreFns.push(update);
     }
+    for (const f of moreFns) f();
     const mt = ctx.ui.micro(today);
     micro.children[1].textContent = `W${weekNumber(wk)} · ${mt.text}`;
     micro.children[1].title = mt.title;
