@@ -157,6 +157,7 @@
 .ct-tag.cyan { color: var(--ct-cyan); border-color: var(--ct-cyan-dim); }
 .ct-tag.yellow { color: var(--ct-yellow); border-color: color-mix(in srgb, var(--ct-yellow) 45%, transparent); }
 .ct-tag.solid { background: var(--ct-yellow); color: var(--ct-ink); border-color: var(--ct-yellow); }
+.ct-tag.ct-late { flex: none; overflow: visible; }   /* never ellipsized: the title wraps instead */
 .ct-x {
   width: 20px; height: 20px; display: grid; place-items: center; flex: none; color: var(--ct-text-dim);
   opacity: 0; transition: opacity .12s, color .12s;
@@ -400,6 +401,9 @@
 }
 @container (max-width: 760px) {
   .ct-ed-body { grid-template-columns: 1fr; }
+}
+@container (max-width: 300px) {
+  .ct-tag .ct-lbl { display: none; }
 }
 @container (max-height: 300px) {
   .ct-micro { display: none; }

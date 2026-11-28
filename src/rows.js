@@ -17,7 +17,9 @@ export function taskRow(app, e, { compact = false, chip = false } = {}) {
 
   if (!chip) {
     const tags = h('span', { class: 'ct-tags' });
-    if (e.overdue) tags.append(h('span', { class: 'ct-tag yellow', title: 'Unfinished from ' + e.originDate }, compact ? '!' : `OVERDUE ${shortDate(e.originDate)}`));
+    // The date is the useful part: "LATE 24.11", and only "24.11" when narrow; the title gives way first (WS-16).
+    if (e.overdue) tags.append(h('span', { class: 'ct-tag yellow ct-late', title: 'Unfinished from ' + e.originDate },
+      ...(compact ? ['!'] : [h('span', { class: 'ct-lbl' }, 'LATE '), shortDate(e.originDate)])));
     if (e.skipped && !compact) tags.append(h('span', { class: 'ct-tag' }, 'SKIPPED'));
     if (e.recurring) {
       const s = it.scope === 'day' ? streak(store.db, it, todayKey()) : 0;
