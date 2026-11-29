@@ -46,6 +46,9 @@ git clone https://github.com/NGdev2/CyberTasks && cd CyberTasks
 ./run.sh            # ./run.sh stop to stop it, ./run.sh theme glass to switch the look
 ```
 
+Standalone and inside WidgetSystem keep **separate task lists**: tasks you enter in one don't appear in the
+other (where each one keeps its data: see the end of this README). Pick one, or move your data file over when you switch.
+
 **Inside [WidgetSystem](https://github.com/NGdev2/WidgetSystem)**, next to your other widgets:
 open ✦ → Navigator… → CyberTasks → Install, then add "Daily Jobs" and "Week Plan". Or from a terminal:
 
@@ -64,8 +67,10 @@ From scripts: `widgetctl send cybertasks '{"add":"Buy milk"}'` adds a job for to
 - `src/day.js`, `src/week.js`, `src/editor.js` and `src/rows.js` are the views. `style.css`
   is the design kit.
 - `solo/` is the bundled runner (a copy of WidgetSystem, made by `widgetctl export-solo`); don't edit it.
-- Saving any file hot-reloads the widget. Data lives in WidgetSystem's storage
-  (`~/.local/share/widgetsystem/storage/w-cybertasks.json`).
+- Saving any file hot-reloads the widget.
+- Data lives in WidgetSystem's storage: `~/.local/share/widgetsystem/storage/w-cybertasks.json` inside
+  WidgetSystem, and `~/.local/share/widgetsystem-solo/cybertasks/widgetsystem/storage/w-cybertasks.json` when it
+  runs standalone with `./run.sh`. These are two separate databases.
 
 Colors and fonts come from the WidgetSystem theme (Night Cron by default: Rajdhani and Share Tech
 Mono, both SIL OFL). Not affiliated with CD PROJEKT RED.
