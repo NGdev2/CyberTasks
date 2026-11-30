@@ -39,7 +39,8 @@ evening reminder notifications, celebration banner, glitch effects, decorative e
 
 ## Run it
 
-**Standalone** (no WidgetSystem needed; Linux with Python 3, GTK 3 and WebKit2GTK 4.1, preinstalled on Ubuntu 22.04+):
+**Standalone** (no WidgetSystem needed). Linux with Python 3, GTK 3 and WebKit2GTK 4.1 and the GObject bindings; on Debian/Ubuntu:
+`sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1`
 
 ```bash
 git clone https://github.com/NGdev2/CyberTasks && cd CyberTasks
@@ -56,6 +57,8 @@ open ✦ → Navigator… → CyberTasks → Install, then add "Daily Jobs" and 
 widgetctl install cybertasks
 widgetctl add cybertasks:day && widgetctl add cybertasks:week
 ```
+
+(`widgetctl` is on your PATH after WidgetSystem's `./install.sh`; otherwise use `<WidgetSystem>/bin/widgetctl`.)
 
 From scripts: `widgetctl send cybertasks '{"add":"Buy milk"}'` adds a job for today, and
 `'{"open":"routines"}'` opens the editor. (When it runs standalone, use `./run.sh send …`.)
