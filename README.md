@@ -74,3 +74,8 @@ From scripts: `widgetctl send cybertasks '{"add":"Buy milk"}'` adds a job for to
 
 Colors and fonts come from the WidgetSystem theme (Night Cron by default: Rajdhani and Share Tech
 Mono, both SIL OFL). Not affiliated with CD PROJEKT RED.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled WidgetSystem copy in `solo/` is MIT too; its fonts
+(`solo/themes/night-cron/fonts/`) are under the SIL Open Font License, with their licence texts next to them.
