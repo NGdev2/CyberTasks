@@ -9,6 +9,8 @@ for [WidgetSystem](https://github.com/NGdev2/WidgetSystem). It also runs standal
   <img src="docs/media/cybertasks-week.png" alt="Weekly Schedule" height="320">
 </p>
 
+![Tick the day's jobs for ALL JOBS COMPLETE · EXIT 0, then the 7-day schedule](docs/media/cybertasks.gif)
+
 Two views share one database:
 
 - **Daily Jobs**: today's tasks. Add with the input, tick the diamond, right-click a row for
